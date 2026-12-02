@@ -1,8 +1,55 @@
+import { useState } from 'react';
+import { openCase } from './engine';
+import type { Item } from './types';
+
 export default function App() {
+  const [result, setResult] = useState<Item | null>(null);
+  const [inventory, setInventory] = useState<Item[]>([]);
+
+  function handleOpenCase() {
+    const item = openCase();
+    setResult(item);
+    setInventory((previous) => [...previous, item]);
+  }
+
   return (
-    <main>
-      <h1>LUCKY DROP</h1>
-      <p>Your world of digital collectibles.</p>
+    <main className="app">
+      <header className="header">
+        <h1>LUCKY DROP</h1>
+        <span>YOUR DIGITAL COLLECTION</span>
+      </header>
+
+      <section className="case-section">
+        <div className="case-icon">宝</div>
+        <h2>MYSTERY CASE</h2>
+        <p>Discover your next collectible</p>
+        <button onClick={handleOpenCase}>OPEN FREE CASE</button>
+      </section>
+
+      {result && (
+        <section className="result">
+          <p>YOU RECEIVED</p>
+          <h2 style={{ color: result.color }}>{result.name}</h2>
+          <span>{result.rarity}</span>
+        </section>
+      )}
+
+      <section className="inventory">
+        <h2>MY COLLECTION</h2>
+        <p>Collected: {inventory.length}</p>
+        <div className="items">
+          {inventory.map((item, index) => (
+            <div
+              className="item"
+              key={`${item.id}-${index}`}
+              style={{ borderColor: item.color }}
+            >
+              <strong>{item.name}</strong>
+              <span>{item.rarity}</span>
+            </div>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
