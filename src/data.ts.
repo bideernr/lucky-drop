@@ -1,0 +1,30 @@
+export const items = [
+  {
+    id: 1,
+    name: 'Golden Crown',
+    rarity: 'Legendary',
+    color: '#f5c542',
+    chance: '1%'
+  },
+  {
+    id: 2,
+    name: 'Purple Dragon',
+    rarity: 'Epic',
+    color: '#a855f7',
+    chance: '5%'
+  },
+  {
+    id: 3,
+    name: 'Diamond',
+    rarity: 'Rare',
+    color: '#38bdf8',
+    chance: '15%'
+  },
+  {
+    id: 4,
+    name: 'Silver Star',
+    rarity: 'Common',
+    color: '#cbd5e1',
+    chance: '79%'
+  }
+];
